@@ -124,6 +124,20 @@ https://raw.githubusercontent.com/arielmoatti/claude-code-recall-reflect/main/te
 
 דווח בעברית: "✓ `~/.claude/commands/burn.md` נכתב."
 
+### הסקריפט שקורא את התמליל אחרי דחיסה
+
+כששיחה ארוכה נדחסת, `/burn` לא מסתמך על הסיכום. סקריפט קטן אוסף מהתמליל המקורי את כל מה שהמשתמש כתב, כולל הודעות שנשלחו בזמן ש-Claude עבד. הוא קורא קבצים במחשב בלבד, ולא שולח כלום לשום מקום. הוא צריך Node.
+
+1. הרץ `node --version`. **אם Node לא מותקן, דלג על הסעיף הזה** ואמור למשתמש ש-`/burn` יעבוד, אבל אחרי דחיסה Claude יצטרך לחפש בתמליל בעצמו. אל תתקין Node בלי שביקשו.
+2. הסבר למשתמש במשפט אחד מה הסקריפט עושה, הצג את הנתיב שלו (`~/.claude/scripts/transcript-user-messages.js`), וקבל אישור. אם כבר קיים שם קובץ אחר, שאל לפני שאתה מחליף אותו.
+3. משוך אותו **בדיוק כמו שהוא**:
+
+```
+https://raw.githubusercontent.com/arielmoatti/claude-code-recall-reflect/main/templates/scripts/transcript-user-messages.js
+```
+
+4. כתוב אותו ל-`~/.claude/scripts/transcript-user-messages.js` (צור את התיקייה אם צריך), ובדוק: `node --check` על הקובץ. דווח בעברית: "✓ `~/.claude/scripts/transcript-user-messages.js` נכתב."
+
 ---
 
 ## שלב ז' — הערה על ה-description של הפקודה

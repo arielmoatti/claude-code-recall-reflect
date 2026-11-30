@@ -30,6 +30,7 @@ Install /load and /burn from https://raw.githubusercontent.com/arielmoatti/claud
 <ul dir="rtl">
 <li><code>~/.claude/commands/load.md</code> — פקודת <code>/load</code> מותאמת אישית</li>
 <li><code>~/.claude/commands/burn.md</code> — פקודת <code>/burn</code> מותאמת אישית</li>
+<li><code>~/.claude/scripts/transcript-user-messages.js</code> - סקריפט קטן שעוזר ל-<code>/burn</code> אחרי ששיחה נדחסה (צריך Node, ורק באישור שלך)</li>
 <li>תבנית <code>.claude/LOAD.md</code> בפרויקט הנוכחי (אם בחרת ליצור אותה)</li>
 <li><code>.claude/BURN_CONFIG.md</code> - <b>לא נוצר בהתקנה, וזה מכוון.</b> הוא נכתב מתצפית ולא מתבנית, ולפרויקט שנפתח לפני חמש דקות אין עדיין מה לצפות. הצריבה הראשונה שתרוץ בפרויקט בלי קובץ כזה תציע לכתוב אותו ממה שהיא באמת ראתה. תבנית לעיון: <code>templates/BURN_CONFIG.example.md</code></li>
 </ul>
@@ -69,6 +70,12 @@ Install /load and /burn from https://raw.githubusercontent.com/arielmoatti/claud
 <li><b>שורה חסרה = ברירת המחדל</b> ← לשכוח שורה לא עולה כלום, שורה שגויה נאכפת בשקט. קובץ קצר שכולו נכון עדיף על שלם שחציו ניחוש.</li>
 <li><b>אסור לו לחזור על הפקודה הגלובלית</b> ← כלל משוכפל הוא פיצול: הגלובלי משתפר, ההעתק לא, ומאז ההעתק גובר בשקט על הגרסה הטובה יותר.</li>
 </ul>
+
+### גם אחרי שהשיחה נדחסה
+
+<p dir="rtl">
+כששיחה ארוכה נדחסת (<code>compact</code>), Claude ממשיך מתוך סיכום, ודווקא ההחלטות וההוראות שלך עלולות ללכת בו לאיבוד. לכן <code>/burn</code> חוזר ל<b>תמליל המקורי</b> שנשמר במחשב, ואוסף ממנו את כל מה שכתבת. זה כולל <b>הודעות ששלחת בזמן ש-Claude עבד</b>, ותשובות לשאלות בחירה. הכול נשאר במחשב שלך.
+</p>
 
 ### שקט על מה שלא רלוונטי
 

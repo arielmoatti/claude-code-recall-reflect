@@ -86,6 +86,7 @@ https://raw.githubusercontent.com/arielmoatti/claude-code-recall-reflect/main/se
 
 בצע את ההוראות שבתוכו. בסוף תהיה בידך:
 - קובץ `~/.claude/commands/burn.md` מותאם אישית
+- אם Node מותקן והמשתמש אישר: `~/.claude/scripts/transcript-user-messages.js`, שבעזרתו `/burn` קורא את התמליל המקורי אחרי דחיסה
 - החלטה על התנהגות הקומיט (ברירת מחדל: הצריבה לא נוגעת בגיט)
 
 ⛔ **אל תיצור `.claude/BURN_CONFIG.md` בהתקנה.** הוא נכתב מתצפית ולא מתבנית, ולפרויקט חדש אין עדיין
@@ -104,6 +105,7 @@ https://raw.githubusercontent.com/arielmoatti/claude-code-recall-reflect/main/se
 נכתב/עודכן:
   ✓ ~/.claude/commands/load.md
   ✓ ~/.claude/commands/burn.md
+  ✓ ~/.claude/scripts/transcript-user-messages.js  [אם הותקן]
   ✓ <project>/.claude/LOAD.md  [אם רלוונטי]
 
 קומיט בסוף צריבה: [כבוי / נדלק פר-פרויקט ב-BURN_CONFIG.md]
