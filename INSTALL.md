@@ -86,8 +86,9 @@ https://raw.githubusercontent.com/arielmoatti/claude-code-recall-reflect/main/se
 
 בצע את ההוראות שבתוכו. בסוף תהיה בידך:
 - קובץ `~/.claude/commands/burn.md` מותאם אישית
-- אם Node מותקן והמשתמש אישר: `~/.claude/scripts/transcript-user-messages.js`, שבעזרתו `/burn` קורא את התמליל המקורי אחרי דחיסה
+- אם Node מותקן והמשתמש אישר: הסקריפטים של `/burn` ב-`~/.claude/scripts/`, לקריאת התמליל המקורי ולניקוי הקבצים הזמניים
 - החלטה על התנהגות הקומיט (ברירת מחדל: הצריבה לא נוגעת בגיט)
+- רק אם המשתמש בחר משהו אחר מברירות המחדל: `~/.claude/BURN_PERSONAL.md`, עם הבחירות שלו בלבד
 
 ⛔ **אל תיצור `.claude/BURN_CONFIG.md` בהתקנה.** הוא נכתב מתצפית ולא מתבנית, ולפרויקט חדש אין עדיין
 מה לצפות. **שורה חסרה נופלת לברירת המחדל הנכונה; שורה מנוחשת נאכפת בשקט** - ולכן stub מלא ניחושים
@@ -105,10 +106,12 @@ https://raw.githubusercontent.com/arielmoatti/claude-code-recall-reflect/main/se
 נכתב/עודכן:
   ✓ ~/.claude/commands/load.md
   ✓ ~/.claude/commands/burn.md
-  ✓ ~/.claude/scripts/transcript-user-messages.js  [אם הותקן]
+  ✓ ~/.claude/scripts/ - הסקריפטים של /burn  [אם הותקנו]
+  ✓ ~/.claude/BURN_PERSONAL.md  [אם נוצר]
   ✓ <project>/.claude/LOAD.md  [אם רלוונטי]
 
 קומיט בסוף צריבה: [כבוי / נדלק פר-פרויקט ב-BURN_CONFIG.md]
+התאמה אישית נכתבת ב-~/.claude/BURN_PERSONAL.md (ול-/load: LOAD_PERSONAL.md), לא בתוך הפקודות: עדכון מחליף אותן.
 BURN_CONFIG.md נכתב בצריבה הראשונה בכל פרויקט, לא עכשיו.
 
 דולג (לפי בקשתך):

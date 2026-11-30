@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "files": [
+    { "from": "templates/burn.md", "to": "commands/burn.md", "kind": "command" },
+    { "from": "templates/load.md", "to": "commands/load.md", "kind": "command" },
+    { "from": "templates/scripts/transcript-user-messages.js", "to": "scripts/transcript-user-messages.js", "kind": "script", "for": "commands/burn.md" },
+    { "from": "templates/scripts/transcript-full-dump.js", "to": "scripts/transcript-full-dump.js", "kind": "script", "for": "commands/burn.md" },
+    { "from": "templates/scripts/transcript-agent-briefs.js", "to": "scripts/transcript-agent-briefs.js", "kind": "script", "for": "commands/burn.md" },
+    { "from": "templates/scripts/burn-clean.js", "to": "scripts/burn-clean.js", "kind": "script", "for": "commands/burn.md" },
+    { "from": "templates/scripts/transcript-user-messages.test.js", "to": "scripts/transcript-user-messages.test.js", "kind": "test" },
+    { "from": "templates/scripts/burn-scripts.test.js", "to": "scripts/burn-scripts.test.js", "kind": "test" }
+  ],
+  "olderVersions": {
+    "commands/burn.md": ["c2eb04bb81bb75d1bd29e1faffeccc4c5454414aa1591b92560ac9592f38b71f"],
+    "commands/load.md": ["1c2e8f11784f8fe428e28456f8d597200d7052afe412768481a1b6e4b37a7352"]
+  }
+}
