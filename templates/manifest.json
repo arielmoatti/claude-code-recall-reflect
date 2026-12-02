@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "files": [
     { "from": "templates/burn.md", "to": "commands/burn.md", "kind": "command" },
     { "from": "templates/load.md", "to": "commands/load.md", "kind": "command" },

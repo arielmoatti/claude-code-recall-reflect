@@ -70,6 +70,28 @@ const put = (f, s = 'x') => { fs.mkdirSync(path.dirname(f), { recursive: true })
   r = run('transcript-full-dump.js', src, path.join(T, 'dump4'), '--stats');
   check('dump: --stats writes nothing', r.out.includes('total') && !fs.existsSync(path.join(T, 'dump4')));
 
+  // lean by default: own-work output is cut, the outside world and errors stay whole
+  const long = (tag) => Array.from({ length: 300 }, (_, i) => `${tag} line ${i}`).join('\n') + `\n${tag} LAST`;
+  const errRes = (id, text) => ({ type: 'tool_result', tool_use_id: id, is_error: true, content: [{ type: 'text', text }] });
+  const src2 = put(path.join(T, 'abcdefgh-2.jsonl'), [
+    say('assistant', [use('b1', 'Bash', { command: 'npm run build' }), use('b2', 'Bash', { command: 'node wa.mjs read 123' }), use('b3', 'WebFetch', { url: 'https://example.com' }), use('b4', 'Bash', { command: 'npm test' }), use('b5', 'Read', { file_path: '/proj/src/app.js' })]),
+    say('user', [res('b1', long('BUILD')), res('b2', long('CHAT')), res('b3', long('PAGE')), errRes('b4', long('FAIL')), res('b5', long('CODE'))]),
+    say('assistant', [use('b6', 'Write', { file_path: '/proj/src/new.js', content: long('SOURCE') }), use('b7', 'Write', { file_path: '/proj/draft-mail.md', content: long('DRAFT') })]),
+    line({ type: 'api-request-blob', timestamp: at, message: { role: 'user', content: [{ type: 'text', text: 'INJECTED CONTEXT COPY' }] } }),
+  ].join('\n'));
+  const read = (d) => fs.readdirSync(d).map((f) => fs.readFileSync(path.join(d, f), 'utf8')).join('');
+  run('transcript-full-dump.js', src2, path.join(T, 'dump5'), '--keep', 'wa\\.mjs');
+  const leanOut = read(path.join(T, 'dump5'));
+  check('lean: a long build output keeps its first and last lines only', leanOut.includes('BUILD line 0') && leanOut.includes('BUILD LAST') && !leanOut.includes('BUILD line 150') && leanOut.includes('own-work output cut'));
+  check('lean: a file read is cut the same way', leanOut.includes('CODE line 0') && !leanOut.includes('CODE line 150'));
+  check('lean: --keep, a web page and an error stay whole', ['CHAT line 150', 'PAGE line 150', 'FAIL line 150'].every((x) => leanOut.includes(x)));
+  check('lean: written code is cut, a written document stays whole', leanOut.includes('SOURCE line 0') && !leanOut.includes('SOURCE line 150') && leanOut.includes('DRAFT line 150'));
+  check('dump: copies of injected context are left out', !leanOut.includes('INJECTED CONTEXT COPY'));
+  run('transcript-full-dump.js', src2, path.join(T, 'dump6'), '--full');
+  check('lean: --full keeps everything', ['BUILD line 150', 'CODE line 150', 'CHAT line 150'].every((x) => read(path.join(T, 'dump6')).includes(x)));
+  r = run('transcript-full-dump.js', src2, path.join(T, 'dump7'), '--stats');
+  check('lean: --stats reports what was cut', r.out.includes('"cut: Bash"') && r.out.includes('"cut: Read"'), r.out);
+
   const briefs = path.join(T, 'briefs');
   r = run('transcript-agent-briefs.js', briefs, src);
   check('briefs: one file per call, with the whole prompt', r.code === 0 && fs.readdirSync(briefs).length === 2 && fs.readFileSync(path.join(briefs, fs.readdirSync(briefs)[0]), 'utf8').includes('BRIEF ONE for the pipeline'), r.out);

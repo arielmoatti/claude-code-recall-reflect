@@ -133,7 +133,7 @@ https://raw.githubusercontent.com/arielmoatti/claude-code-recall-reflect/main/te
 | סקריפט | מה הוא עושה |
 |---|---|
 | `transcript-user-messages.js` | אוסף מהתמליל המקורי את כל מה שהמשתמש כתב, כולל הודעות שנשלחו בזמן ש-Claude עבד |
-| `transcript-full-dump.js` | מחלק את התמליל המלא לקבצים שנוח לקרוא |
+| `transcript-full-dump.js` | מחלק את התמליל המלא לקבצים שנוח לקרוא, ומקצר את הפלט של העבודה של Claude עצמו |
 | `transcript-agent-briefs.js` | שומר כקובץ כל תדריך שניתן לסוכן |
 | `burn-clean.js` | מוחק את התיקייה הזמנית של השיחה, ורק אותה |
 
